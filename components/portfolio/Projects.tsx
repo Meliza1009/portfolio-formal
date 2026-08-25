@@ -1,5 +1,8 @@
+"use client";
+
+import { useState } from "react";
 import Image from "next/image";
-import { projects } from "../../data/projects";
+import { projects, Project } from "../../data/projects";
 
 const caseStudyImages: Record<string, string> = {
   PRISM: "/images/prism_case_study.jpg",
@@ -12,6 +15,8 @@ export default function Projects() {
   const featured = projects.filter((p) => p.featured);
   const otherProjects = projects.filter((p) => !p.featured);
 
+  const [activeModalProject, setActiveModalProject] = useState<Project | null>(null);
+
   return (
     <section id="projects" className="section projects" aria-labelledby="projects-title">
       <div className="section-heading">
@@ -23,7 +28,7 @@ export default function Projects() {
         </h2>
       </div>
 
-      {/* EDITORIAL ALTERNATING CASE STUDY SPREADS */}
+      {/* EDITORIAL CASE STUDY SPREADS */}
       <div className="featured-case-studies">
         {featured.map((project, index) => {
           const isEven = index % 2 === 1;
@@ -49,11 +54,23 @@ export default function Projects() {
                     <li key={tag}>{tag}</li>
                   ))}
                 </ul>
+
+                <button
+                  type="button"
+                  className="btn-view-case-study"
+                  onClick={() => setActiveModalProject(project)}
+                >
+                  VIEW CASE STUDY →
+                </button>
               </div>
 
-              {/* Editorial Graphic Artwork Column */}
-              <div className="case-study-visual">
-                <div className="case-study-frame">
+              {/* Desktop Editorial Graphic Artwork Column */}
+              <div className="case-study-visual desktop-only-visual">
+                <div
+                  className="case-study-frame"
+                  onClick={() => setActiveModalProject(project)}
+                  title="Click to expand case study artwork"
+                >
                   {imageSrc ? (
                     <Image
                       src={imageSrc}
@@ -95,6 +112,65 @@ export default function Projects() {
           ))}
         </div>
       </div>
+
+      {/* EXPANDABLE CASE STUDY MODAL / DRAWER */}
+      {activeModalProject && (
+        <div
+          className="case-study-modal-overlay"
+          onClick={() => setActiveModalProject(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`${activeModalProject.name} Case Study Details`}
+        >
+          <div
+            className="case-study-modal-card"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="modal-card-header">
+              <div className="modal-card-title">
+                <span>CASE STUDY</span>
+                <strong>{activeModalProject.name}</strong>
+              </div>
+              <button
+                type="button"
+                className="btn-modal-close"
+                onClick={() => setActiveModalProject(null)}
+                aria-label="Close modal"
+              >
+                ✕
+              </button>
+            </div>
+
+            <div className="modal-card-body">
+              {activeModalProject.recognition && (
+                <span className="case-study-award">🏆 {activeModalProject.recognition}</span>
+              )}
+              {activeModalProject.subtitle && (
+                <p className="case-study-sub">{activeModalProject.subtitle}</p>
+              )}
+              <p className="case-study-desc">{activeModalProject.description}</p>
+
+              {caseStudyImages[activeModalProject.name] && (
+                <div className="modal-artwork-wrapper">
+                  <Image
+                    src={caseStudyImages[activeModalProject.name]}
+                    alt={`Case study visual artwork for ${activeModalProject.name}`}
+                    width={900}
+                    height={900}
+                    className="modal-artwork-img"
+                  />
+                </div>
+              )}
+
+              <ul className="tags" style={{ marginTop: "20px" }}>
+                {activeModalProject.tags.map((tag) => (
+                  <li key={tag}>{tag}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 }
