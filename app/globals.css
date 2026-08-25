@@ -3,31 +3,30 @@
 @tailwind utilities;
 
 /* ============================================================
-   COLORWALL PALETTE (#266301)
-   - Deep Obsidian: #141414
-   - Pure White: #ffffff
-   - Light Silver: #dcdcdc
-   - Honeydew Mint: #f0fff0
-   - Muted Silver: #c8c8c8
-   - Dusty Rose Blush: #dcc8c8
+   MINIMAL COLORS BY DUMMA BRANDING
+   - Cyan Blue: #51E2F5
+   - Aqua Mint: #9DF9EF
+   - Ice White: #EDF7F6
+   - Coral Pink: #FFA8B6
+   - Mauve Taupe: #A28089
    ============================================================ */
 
 :root {
-  --bg: #f0fff0;        /* Honeydew / Soft Mint Cream */
+  --bg: #EDF7F6;        /* Ice White */
   --surface: #ffffff;   /* Pure White Surface */
-  --text: #141414;      /* Deep Obsidian Black */
-  --heading: #141414;   /* Deep Obsidian Black */
-  --forest: #dcc8c8;    /* Dusty Rose Blush Accent */
-  --moss: #c8c8c8;      /* Muted Silver Grey */
-  --rose: #dcc8c8;
-  --lavender: #c8c8c8;
-  --honey: #dcc8c8;
-  --border: #dcdcdc;    /* Light Silver Mist */
-  --muted: #5e665e;
+  --text: #20262b;      /* Deep Slate Charcoal */
+  --heading: #20262b;   /* Deep Slate Charcoal */
+  --forest: #00b0c7;    /* Deep Cyan Accent */
+  --moss: #A28089;      /* Mauve Taupe */
+  --rose: #FFA8B6;      /* Coral Pink */
+  --lavender: #9DF9EF;  /* Aqua Mint */
+  --honey: #FFA8B6;     /* Coral Pink */
+  --border: #c8eae7;    /* Soft Mint Ice Border */
+  --muted: #A28089;     /* Mauve Taupe */
 
-  --terra: #dcc8c8;     /* Dusty Rose Blush */
-  --sage: #c8c8c8;      /* Muted Silver */
-  --gold: #dcc8c8;      /* Soft Accent */
+  --terra: #00b0c7;     /* Deep Cyan Accent */
+  --sage: #FFA8B6;      /* Coral Pink */
+  --gold: #FFA8B6;      /* Coral Pink */
 
   --font-serif-family: var(--font-serif), Cormorant Garamond, DM Serif Display, Georgia, serif;
   --font-sans-family: var(--font-sans), Inter, Manrope, sans-serif;
@@ -37,21 +36,21 @@
 }
 
 [data-theme="dark"] {
-  --bg: #141414;        /* Deep Obsidian Black */
-  --surface: #1f2220;   /* Dark Charcoal Mint Tint */
-  --text: #ffffff;      /* Pure White */
-  --heading: #ffffff;   /* Pure White */
-  --muted: #c8c8c8;     /* Muted Silver Grey */
-  --forest: #dcc8c8;    /* Dusty Rose Blush */
-  --moss: #c8c8c8;      /* Muted Silver */
-  --rose: #dcc8c8;
-  --lavender: #c8c8c8;
-  --honey: #dcc8c8;
-  --border: #2d332f;
+  --bg: #141c22;        /* Dark Slate Cyan */
+  --surface: #1d272e;   /* Dark Cyan Card Surface */
+  --text: #EDF7F6;      /* Ice White */
+  --heading: #EDF7F6;   /* Ice White */
+  --muted: #A28089;     /* Mauve Taupe */
+  --forest: #51E2F5;    /* Vibrant Cyan Blue */
+  --moss: #FFA8B6;      /* Soft Coral Pink */
+  --rose: #FFA8B6;
+  --lavender: #9DF9EF;
+  --honey: #FFA8B6;
+  --border: #283742;
 
-  --terra: #dcc8c8;
-  --sage: #c8c8c8;
-  --gold: #dcc8c8;
+  --terra: #51E2F5;
+  --sage: #FFA8B6;
+  --gold: #FFA8B6;
 
   color-scheme: dark;
 }
@@ -88,8 +87,8 @@ button {
 }
 
 ::selection {
-  background: var(--terra);
-  color: #141414;
+  background: #51E2F5;
+  color: #141c22;
 }
 
 /* ============================================================
@@ -125,7 +124,7 @@ button {
   font-size: 10px;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--terra);
   margin-bottom: 16px;
 }
 
@@ -148,7 +147,7 @@ button {
 
 .loading-bar-fill {
   height: 100%;
-  background: var(--text);
+  background: var(--terra);
   transition: width 0.05s linear;
 }
 
@@ -159,7 +158,7 @@ button {
 .intro-container {
   height: 260vh;
   position: relative;
-  background: #141414;
+  background: #141c22;
 }
 
 .intro-sticky-frame {
@@ -200,7 +199,7 @@ button {
   top: 55%;
   width: 5%;
   height: 12%;
-  background: radial-gradient(circle, rgba(240, 255, 240, 0.95) 0%, rgba(220, 200, 200, 0.5) 50%, transparent 100%);
+  background: radial-gradient(circle, rgba(157, 249, 239, 0.95) 0%, rgba(81, 226, 245, 0.5) 50%, transparent 100%);
   filter: blur(12px);
   opacity: 0;
   pointer-events: none;
@@ -213,7 +212,7 @@ button {
   bottom: 12vh;
   z-index: 10;
   color: #ffffff;
-  text-shadow: 0 2px 20px rgba(20, 20, 20, 0.8);
+  text-shadow: 0 2px 20px rgba(15, 25, 35, 0.8);
   pointer-events: none;
 }
 
@@ -223,7 +222,7 @@ button {
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: #f0fff0;
+  color: #edf7f6;
   margin-bottom: 14px;
 }
 
@@ -238,7 +237,7 @@ button {
 
 .landscape-title em {
   font-style: italic;
-  color: #dcc8c8;
+  color: #51E2F5;
 }
 
 .landscape-scroll-cta {
@@ -267,7 +266,7 @@ button {
   top: 32px;
   right: 5vw;
   z-index: 20;
-  background: rgba(20, 20, 20, 0.55);
+  background: rgba(20, 30, 35, 0.55);
   backdrop-filter: blur(10px);
   border: 1px solid rgba(255, 255, 255, 0.45);
   color: #ffffff;
@@ -282,7 +281,7 @@ button {
 }
 
 .skip-intro-btn:hover {
-  background: rgba(20, 20, 20, 0.85);
+  background: rgba(20, 30, 35, 0.85);
   border-color: #ffffff;
 }
 
@@ -294,7 +293,7 @@ button {
   position: absolute;
   inset: 0;
   z-index: 15;
-  background: #141414;
+  background: #141c22;
   color: #ffffff;
   overflow: hidden;
 }
@@ -327,14 +326,14 @@ button {
   top: 16vh;
   max-width: 460px;
   z-index: 10;
-  text-shadow: 0 2px 14px rgba(20, 20, 20, 0.8);
+  text-shadow: 0 2px 14px rgba(15, 25, 35, 0.8);
 }
 
 .interior-badge {
   font-family: var(--font-mono-family);
   font-size: 10px;
   letter-spacing: 0.18em;
-  color: #dcc8c8;
+  color: #51E2F5;
   display: block;
   margin-bottom: 12px;
 }
@@ -350,20 +349,20 @@ button {
 
 .interior-copy-overlay h2 em {
   font-style: italic;
-  color: #dcc8c8;
+  color: #51E2F5;
 }
 
 .interior-sub {
   font-family: var(--font-mono-family);
   font-size: 11px;
   letter-spacing: 0.14em;
-  color: #c8c8c8;
+  color: #FFA8B6;
   margin-bottom: 12px;
 }
 
 .interior-desc {
   font-size: 15px;
-  color: #f0fff0;
+  color: #EDF7F6;
 }
 
 /* ============================================================
@@ -446,14 +445,14 @@ button {
 }
 
 .theme-toggle-btn:hover {
-  border-color: var(--text);
-  color: var(--text);
+  border-color: var(--terra);
+  color: var(--terra);
 }
 
 .btn-resume-nav {
-  background: var(--text);
-  color: var(--bg);
-  border-color: var(--text);
+  background: var(--terra);
+  color: #ffffff;
+  border-color: var(--terra);
 }
 
 .btn-resume-nav:hover {
@@ -477,7 +476,7 @@ button {
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--terra);
   margin-bottom: 24px;
   display: block;
 }
@@ -502,7 +501,7 @@ button {
 .about-copy h1 em,
 .connect h2 em {
   font-style: italic;
-  color: var(--text);
+  color: var(--terra);
 }
 
 .eyebrow {
@@ -510,7 +509,7 @@ button {
   font-size: 10px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--terra);
   display: block;
 }
 
@@ -607,7 +606,7 @@ button {
 .education .period {
   font-family: var(--font-mono-family);
   font-size: 11px;
-  color: var(--text);
+  color: var(--terra);
 }
 
 .education small {
@@ -658,7 +657,7 @@ button {
   font-size: 11px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--terra);
   margin-bottom: 12px;
 }
 
@@ -676,7 +675,7 @@ button {
   font-family: var(--font-serif-family);
   font-size: 20px;
   font-style: italic;
-  color: var(--text);
+  color: var(--terra);
   margin-bottom: 18px;
 }
 
@@ -689,8 +688,8 @@ button {
 
 .btn-view-case-study {
   margin-top: 18px;
-  background: var(--text);
-  color: var(--bg);
+  background: var(--terra);
+  color: #ffffff;
   border: none;
   padding: 10px 20px;
   border-radius: 4px;
@@ -791,7 +790,7 @@ button {
 .more-sub {
   display: block;
   font-size: 12px;
-  color: var(--text);
+  color: var(--terra);
   margin-top: 4px;
 }
 
@@ -806,7 +805,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 250;
-  background: rgba(20, 20, 20, 0.8);
+  background: rgba(20, 30, 35, 0.8);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -841,7 +840,7 @@ button {
   font-family: var(--font-mono-family);
   font-size: 9px;
   letter-spacing: 0.15em;
-  color: var(--text);
+  color: var(--terra);
   display: block;
 }
 
@@ -903,7 +902,7 @@ button {
   font-family: var(--font-serif-family);
   font-size: 18px;
   font-style: italic;
-  color: var(--text);
+  color: var(--terra);
 }
 
 .lead-desc {
@@ -921,7 +920,7 @@ button {
   font-family: var(--font-mono-family);
   font-size: 10px;
   letter-spacing: 0.14em;
-  color: var(--text);
+  color: var(--terra);
   display: block;
   margin-bottom: 12px;
 }
@@ -1008,7 +1007,7 @@ button {
   font-family: var(--font-mono-family);
   font-size: 12px;
   letter-spacing: 0.14em;
-  color: var(--text);
+  color: var(--terra);
   font-weight: 600;
   margin-bottom: 16px;
 }
@@ -1064,7 +1063,7 @@ button {
 }
 
 .cert-bullet {
-  color: var(--text);
+  color: var(--terra);
 }
 
 .scholarship-box {
@@ -1108,7 +1107,7 @@ button {
   font-size: 11px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--text);
+  color: var(--terra);
   margin-bottom: 24px;
 }
 
@@ -1153,14 +1152,14 @@ button {
   left: 0;
   width: 34px;
   height: 34px;
-  border: 1px solid var(--text);
+  border: 1px solid var(--terra);
   background: var(--bg);
   border-radius: 50%;
   display: grid;
   place-items: center;
   font-family: var(--font-mono-family);
   font-size: 11px;
-  color: var(--text);
+  color: var(--terra);
 }
 
 .roadmap-step h3 {
@@ -1230,7 +1229,7 @@ button {
   font-family: var(--font-mono-family);
   font-size: 10px;
   letter-spacing: 0.14em;
-  color: var(--text);
+  color: var(--terra);
 }
 
 .connect-item a {
@@ -1241,7 +1240,7 @@ button {
 }
 
 .connect-item a:hover {
-  color: var(--muted);
+  color: var(--terra);
 }
 
 .connect-resume-cta {
@@ -1249,8 +1248,8 @@ button {
 }
 
 .btn-connect-resume {
-  background: var(--text);
-  color: var(--bg);
+  background: var(--terra);
+  color: #ffffff;
   border: none;
   padding: 16px 36px;
   border-radius: 4px;
@@ -1302,7 +1301,7 @@ button {
 }
 
 .footer-links a:hover {
-  color: var(--text);
+  color: var(--terra);
 }
 
 /* RESUME MODAL STYLES */
@@ -1310,7 +1309,7 @@ button {
   position: fixed;
   inset: 0;
   z-index: 200;
-  background: rgba(20, 20, 20, 0.75);
+  background: rgba(20, 30, 35, 0.75);
   backdrop-filter: blur(8px);
   display: flex;
   align-items: center;
@@ -1333,9 +1332,9 @@ button {
 .resume-modal-header {
   position: sticky;
   top: 0;
-  background: #f0fff0;
+  background: #edf7f6;
   padding: 16px 28px;
-  border-bottom: 1px solid #dcdcdc;
+  border-bottom: 1px solid #c8eae7;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -1346,14 +1345,14 @@ button {
   font-family: var(--font-mono-family);
   font-size: 9px;
   letter-spacing: 0.15em;
-  color: #141414;
+  color: #00b0c7;
   display: block;
 }
 
 .resume-modal-title strong {
   font-family: var(--font-serif-family);
   font-size: 20px;
-  color: #141414;
+  color: #20262b;
 }
 
 .resume-modal-actions {
@@ -1363,7 +1362,7 @@ button {
 }
 
 .btn-resume-action {
-  background: #141414;
+  background: #00b0c7;
   color: #ffffff;
   border: none;
   padding: 8px 16px;
@@ -1376,7 +1375,7 @@ button {
 
 .btn-resume-close {
   background: none;
-  border: 1px solid #dcdcdc;
+  border: 1px solid #c8eae7;
   width: 32px;
   height: 32px;
   border-radius: 50%;
@@ -1434,7 +1433,7 @@ button {
   border-bottom: 1px solid #ccc;
   padding-bottom: 4px;
   margin-bottom: 12px;
-  color: #141414;
+  color: #00b0c7;
 }
 
 .resume-paper-item {
@@ -1448,7 +1447,7 @@ button {
 }
 
 .resume-paper-item-head .rec {
-  color: #141414;
+  color: #00b0c7;
   font-weight: bold;
   font-size: 12px;
 }
